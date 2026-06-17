@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>{{ detail.bill }}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+<h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<h2>{{ detail.bill }}</h2>
+
+<div class="card">
+
+<h3>政党別集計</h3>
+
+<table>
+<tr>
+<th>政党</th>
+<th>賛成</th>
+<th>反対</th>
+</tr>
+
+{% for p in detail.party_summary %}
+<tr>
+<td>{{ p.party }}</td>
+<td>{{ p.agree }}</td>
+<td>{{ p.oppose }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h3>賛成議員</h3>
+
+<ul>
+{% for m in detail.agree_members %}
+<li>{{ m.議員名 }}（{{ m.政党 }}）</li>
+{% endfor %}
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>反対議員</h3>
+
+<ul>
+{% for m in detail.oppose_members %}
+<li>{{ m.議員名 }}（{{ m.政党 }}）</li>
+{% endfor %}
+</ul>
+
+</div>
+
+<p>
+<a class="button" href="/votes">
+採決結果へ戻る
+</a>
+</p>
+
+</div>
+
+</body>
+</html>
+

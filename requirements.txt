@@ -1,0 +1,9 @@
+﻿Flask
+requests
+openai
+python-dotenv
+gunicorn
+pandas
+beautifulsoup4
+lxml
+werkzeug

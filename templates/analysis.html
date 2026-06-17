@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>AI分析</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>要約</h2>
+<p>{{ result.summary }}</p>
+
+</div>
+
+<div class="card">
+
+<h2>主張</h2>
+<p>{{ result.claim }}</p>
+
+<h2>理由</h2>
+<p>{{ result.reason }}</p>
+
+<h2>テーマ</h2>
+<p>{{ result.theme }}</p>
+
+<h2>賛成・反対</h2>
+<p><b>判定:</b> {{ result.stance }}</p>
+<p><b>理由:</b><br>{{ result.stance_reason }}</p>
+
+</div>
+
+<div class="card">
+
+<h2>重要ポイント</h2>
+
+<ul>
+
+{% for item in result.important_points %}
+<li>{{ item }}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>検証ポイント</h2>
+
+<ul>
+
+{% for item in result.fact_check_points %}
+<li>{{ item }}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+<p>
+
+<a
+class="button"
+href="/speech/{{ speech_id }}?keyword={{ keyword }}&from_date={{ from_date }}&until_date={{ until_date }}">
+
+発言全文へ戻る
+
+</a>
+
+</p>
+
+</div>
+
+</body>
+</html>
+
+

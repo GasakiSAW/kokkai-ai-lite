@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>議員成績表</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+<h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<h2>議員成績表</h2>
+
+<table>
+
+<tr>
+<th>順位</th>
+<th>議員名</th>
+<th>議員スコア</th>
+<th>発言数</th>
+<th>採決数</th>
+<th>賛成率</th>
+</tr>
+
+{% for member in ranking %}
+
+<tr>
+<td>{{ loop.index }}</td>
+
+<td>
+<a href="/member/{{ member.name }}">
+{{ member.name }}
+</a>
+</td>
+
+<td>{{ member.score }}</td>
+<td>{{ member.speech_count }}</td>
+<td>{{ member.vote_count }}</td>
+<td>{{ member.agree_rate }}%</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
+

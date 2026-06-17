@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>発言全文</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<p>
+政党: {{ speech.party | default("不明") }}<br>
+{{ speech.date }}
+/
+{{ speech.meeting }}
+</p>
+
+<div class="card">
+
+<h2>発言全文</h2>
+
+<p style="white-space: pre-wrap; line-height: 1.8;">
+{{ speech.speech }}
+</p>
+
+</div>
+
+<p>
+
+<a
+class="button"
+href="/analyze/{{ speech_id }}?keyword={{ keyword }}&from_date={{ from_date }}&until_date={{ until_date }}">
+
+AI分析を実行
+
+</a>
+
+</p>
+
+<p>
+<a href="/">
+戻る
+</a>
+</p>
+
+</div>
+
+</body>
+</html>
+
+
+
+

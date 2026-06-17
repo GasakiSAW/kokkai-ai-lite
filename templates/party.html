@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>{{ party_name }}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+<h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>{{ party_name }}</h2>
+
+<p>
+所属議員数:
+{{ party_members|length }}
+人
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>所属議員一覧</h3>
+
+<ul>
+
+{% for member in party_members %}
+
+<li>
+
+<a href="/member/{{ member['議員名'] }}">
+{{ member['議員名'] }}
+</a>
+
+（{{ member['院'] }}）
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+</body>
+</html>

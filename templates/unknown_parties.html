@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>政党不明議員</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+<h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<h2>政党が未登録の議員</h2>
+
+<p>
+member_party.csv に追加してください。
+</p>
+
+<ul>
+
+{% for member in unknown_members %}
+
+<li>{{ member }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</body>
+</html>

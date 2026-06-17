@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>メール認証</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1><a href="/">国会監視AI Lite</a></h1></header>
+<div class="container">
+<div class="card">
+<h2>登録完了</h2>
+<p>{{ email }} を登録しました。</p>
+<p>開発版のため、下のリンクをクリックして認証してください。</p>
+<p><a class="button" href="{{ verify_url }}">メール認証する</a></p>
+</div>
+</div>
+</body>
+</html>

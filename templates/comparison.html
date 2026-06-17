@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>世論・採決比較</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+<h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<h2>世論・採決比較</h2>
+
+{% for item in comparisons %}
+
+<div class="card">
+
+<h3>{{ item.keyword }}</h3>
+
+<p>
+世論 賛成: {{ item.opinion.agree }}
+/
+反対: {{ item.opinion.oppose }}
+/
+賛成率: {{ item.opinion.agree_rate }}%
+</p>
+
+<h4>関連する採決</h4>
+
+{% if item.votes %}
+
+<ul>
+{% for vote in item.votes %}
+<li>
+{{ vote.bill }}
+：賛成 {{ vote.agree }} / 反対 {{ vote.oppose }}
+</li>
+{% endfor %}
+</ul>
+
+{% else %}
+
+<p>関連する採決結果は登録されていません。</p>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

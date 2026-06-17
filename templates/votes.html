@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>採決結果</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+<h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<h2>採決結果</h2>
+
+{% for vote in votes %}
+
+<div class="card">
+
+<h3><a href="/votes/{{ vote.bill }}">{{ vote.bill }}</a></h3>
+
+<p>賛成: {{ vote.agree }}</p>
+
+<p>反対: {{ vote.oppose }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
+

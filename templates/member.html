@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>{{ speaker_name }}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>発言回数</h2>
+
+<p>{{ speeches|length }} 回</p>
+
+</div>
+
+<div class="card">
+
+<h2>AI議員分析</h2>
+
+<p><b>要約:</b><br>{{ member_summary.summary }}</p>
+<p><b>主張:</b><br>{{ member_summary.claim }}</p>
+<p><b>理由:</b><br>{{ member_summary.reason }}</p>
+<p><b>テーマ:</b><br>{{ member_summary.theme }}</p>
+
+</div>
+
+<div class="card">
+
+<h2>主なテーマ</h2>
+
+<ul>
+
+{% for theme, count in themes.items() %}
+
+<li>{{ theme }} : {{ count }}回</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>最近の発言</h2>
+
+{% for speech in speeches[:10] %}
+
+<p>
+
+<b>{{ speech.date }}</b>
+
+{{ speech.meeting }}
+
+</p>
+
+<p>
+
+{{ speech.speech[:200] }}...
+
+</p>
+
+<p>
+<a class="button" href="/speech/{{ speech.id }}">
+全文を見る
+</a>
+</p>
+
+<hr>
+
+{% endfor %}
+
+</div>
+
+
+
+<div class="card">
+
+<h2>採決履歴</h2>
+
+<p>
+賛成率: {{ agree_rate }}%
+</p>
+
+<p>
+賛成: {{ agree_count }}
+反対: {{ oppose_count }}
+</p>
+
+<table>
+
+<tr>
+<th>議案</th>
+<th>賛否</th>
+<th>院</th>
+</tr>
+
+{% for vote in votes %}
+
+<tr>
+<td>{{ vote.議案名 }}</td>
+<td>{{ vote.賛否 }}</td>
+<td>{{ vote.院 }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+
+</div>
+
+</body>
+</html>
+
+
+
+

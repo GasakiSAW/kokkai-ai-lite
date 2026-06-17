@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>世論分析</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+<h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+<h2>世論分析</h2>
+
+<div class="card">
+<h3>あなたの意見を投票</h3>
+
+<form method="POST" action="/site-vote">
+    <p>
+        <label>テーマ:</label>
+        <select name="target">
+            <option value="物価高">物価高</option>
+            <option value="減税">減税</option>
+            <option value="政治資金">政治資金</option>
+            <option value="防衛">防衛</option>
+            <option value="少子化">少子化</option>
+
+    <option value="医療">医療</option>
+    <option value="年金">年金</option>
+    <option value="教育">教育</option>
+    <option value="子育て支援">子育て支援</option>
+    <option value="外交">外交</option>
+    <option value="移民政策">移民政策</option>
+    <option value="災害対策">災害対策</option>
+
+        </select>
+    </p>
+
+    <button name="vote" value="賛成">賛成</button>
+    <button name="vote" value="反対">反対</button>
+    <button name="vote" value="中立">中立</button>
+</form>
+</div>
+
+{% for item in opinions %}
+
+<div class="card">
+
+<h3>{{ item.keyword }}</h3>
+
+<p>賛成: {{ item.agree }}</p>
+
+<p>反対: {{ item.oppose }}</p>
+
+<p>母数: {{ item.total }}件</p>
+<p>賛成率: {{ item.agree_rate }}%</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
+
+

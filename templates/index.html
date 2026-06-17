@@ -1,0 +1,260 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>国会監視AI Lite</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1><a href="/">国会監視AI Lite</a></h1>
+</header>
+
+<div class="container">
+
+
+
+<div class="card">
+
+<h2>今日の国会ニュース</h2>
+
+<ul>
+
+{% for item in news %}
+
+<li>{{ item }}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+
+<div class="card">
+
+
+<div class="card">
+
+<h2>注目議員ランキング</h2>
+
+<ol>
+
+{% for member in trending_members %}
+
+<li>
+
+<a href="/member/{{ member.name }}">
+{{ member.name }}
+</a>
+
+（発言 {{ member.speech_count }} 回）
+
+</li>
+
+{% endfor %}
+
+</ol>
+
+</div>
+
+
+<h2>参照期間</h2>
+<p>{{ from_date }} ～ {{ until_date }}</p>
+</div>
+
+
+<p>
+<a class="button" href="/register">新規登録</a>
+<a class="button" href="/login" style="margin-left:10px;">ログイン</a>
+<a class="button" href="/logout" style="margin-left:10px;">ログアウト</a>
+</p>
+
+<p>
+<a class="button" href="/votes">採決結果</a>
+
+<a class="button" href="/opinion" style="margin-left:10px;">
+世論分析
+</a>
+
+<a class="button" href="/comparison" style="margin-left:10px;">
+世論・採決比較</a>
+<a class="button" href="/members" style="margin-left:10px;">議員成績表</a>
+<a class="button" href="/unknown-parties" style="margin-left:10px;">政党未登録議員
+</a>
+</p>
+
+<!-- トップページ投票フォーム -->
+
+<div class="card">
+
+<h2>あなたの意見を投票</h2>
+
+<form method="POST" action="/site-vote">
+
+<p>
+<label>テーマ:</label>
+<select name="target">
+    <option value="物価高">物価高</option>
+    <option value="減税">減税</option>
+    <option value="政治資金">政治資金</option>
+    <option value="防衛">防衛</option>
+    <option value="少子化">少子化</option>
+
+    <option value="医療">医療</option>
+    <option value="年金">年金</option>
+    <option value="教育">教育</option>
+    <option value="子育て支援">子育て支援</option>
+    <option value="外交">外交</option>
+    <option value="移民政策">移民政策</option>
+    <option value="災害対策">災害対策</option>
+
+</select>
+</p>
+
+<button name="vote" value="賛成">賛成</button>
+<button name="vote" value="反対">反対</button>
+<button name="vote" value="中立">中立</button>
+
+</form>
+
+</div>
+
+
+<form method="get">
+
+    <input
+        type="text"
+        name="keyword"
+        placeholder="キーワード検索"
+        value="{{ keyword }}"
+    >
+
+    <button type="submit">
+        検索
+    </button>
+
+</form>
+
+<h2>最新採決</h2>
+
+{% for vote in latest_votes %}
+
+<div class="card">
+    <h3>
+        <a href="/votes/{{ vote.bill }}">
+            {{ vote.bill }}
+        </a>
+    </h3>
+
+    <p>{{ vote.date }} / {{ vote.house }}</p>
+
+    <p>賛成: {{ vote.agree }} / 反対: {{ vote.oppose }}</p>
+</div>
+
+{% endfor %}
+
+
+
+<div class="card">
+
+<h2>みんなの投票結果</h2>
+
+{% if site_vote_summary %}
+
+<table>
+<tr>
+<th>テーマ</th>
+<th>母数</th>
+<th>賛成</th>
+<th>反対</th>
+<th>中立</th>
+<th>賛成率</th>
+</tr>
+
+{% for item in site_vote_summary %}
+<tr>
+<td>{{ item.target }}</td>
+<td>{{ item.total }}</td>
+<td>{{ item.agree }}</td>
+<td>{{ item.oppose }}</td>
+<td>{{ item.neutral }}</td>
+<td>{{ item.agree_rate }}%</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p>まだ投票はありません。</p>
+
+{% endif %}
+
+</div>
+
+
+<h2>重要度の高い会議</h2>
+
+{% for meeting in important_meetings %}
+
+<div class="card">
+    <h3>{{ meeting.date }} / <a href="/meeting/{{ meeting.meeting }}">{{ meeting.meeting }}</a></h3>
+    <p>重要度スコア: {{ meeting.score }}</p>
+    <p>発言数: {{ meeting.count }}</p>
+
+    <a
+    class="button"
+    href="/speech/{{ meeting.first_id }}?keyword={{ keyword }}&from_date={{ from_date }}&until_date={{ until_date }}">
+        この会議の発言を見る
+    </a>
+</div>
+
+{% endfor %}
+
+<h2>発言一覧</h2>
+
+{% for speech in speeches %}
+
+<div class="card">
+
+    <h3><a href="/member/{{ speech.speaker }}">{{ speech.speaker }}</a></h3>
+
+    <p>
+        {{ speech.date }}
+        /
+        {{ speech.meeting }}
+    </p>
+
+    <p>
+        {{ speech.speech[:200] }}...
+    </p>
+
+    <a
+    class="button"
+    href="/speech/{{ loop.index0 }}?keyword={{ keyword }}&from_date={{ from_date }}&until_date={{ until_date }}">
+        全文を見る
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
